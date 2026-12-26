@@ -399,7 +399,7 @@ def remove_discount(id):
 @app.route('/clear_product/<int:id>')
 def clear_product(id):
     product = Product.query.get_or_404(id)
-    selled = SelledProduct.query.filter_by(selled_product_id=product.id).first()
+    selled = SelledProduct.query.filter_by(selled_product_id=str(product.id)).first()
     if selled:
         db.session.delete(selled)
     product.product_selling_amount = product.backup_product_selling_amount

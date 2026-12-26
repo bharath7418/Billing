@@ -680,11 +680,12 @@
         }
 
         function onScanSuccess(decodedText, decodedResult) {
-            const parsedId = decodedText.replace(/\D/g, '');
+            const value = decodedText.trim();
 
-            if (parsedId) {
+            if (value) {
                 playBeep();
-                productIdInput.value = parsedId;
+                productIdInput.value = value;
+                console.log(value);
                 stopScanner();
 
                 setTimeout(() => {
