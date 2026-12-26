@@ -353,10 +353,10 @@
 
     <header class="app-bar">
         <div class="nav-left">
-            <a class="btn-back" href="/shop_dashboard">Back</a>
             <h1 class="app-title">Ramajayam Readymades</h1>
         </div>
         <div class="day-order-badge" id="currentDayOrder">Today's Session Feed</div>
+        <a class="btn-back" style="background-color: red; color: white;" href="/logout">Logout</a>
     </header>
 
     <main class="dashboard-container">
@@ -386,7 +386,7 @@
 
                     <div class="form-group">
                         <div class="input-with-action">
-                            <input type="number" name="product_id" id="product_id" class="form-input"
+                            <input type="hidd" name="product_id" id="product_id" class="form-input"
                                 placeholder="Scan or Type Pass ID..." autocomplete="off" required>
                             <button type="button" class="btn-action-toggle" id="toggleScannerBtn"
                                 title="Scan QR Code with Camera">
@@ -404,7 +404,7 @@
                 <form action="/temp_product" method="post" style="display: flex; flex-direction: column; gap: 10px;">
                     <input type="text" class="form-input" name="product_name" placeholder="New Product Name" required>
                     <input type="number" class="form-input" name="product_id" id="product_amount_ref"
-                        placeholder="Product ID / Code" required>
+                        placeholder="Product ID / Code">
                     <input type="number" class="form-input" placeholder="Amount (₹)" name="product_amount" required>
                     <button class="btn-submit" style="background: var(--text-main);">Add Product</button>
                 </form>
@@ -563,18 +563,18 @@
                         <div>
                             <label for="customer_phone_number">Customer Phone Number</label>
                             <input type="text" id="customer_phone_number" name="customer_phone_number"
-                                class="form-control" placeholder="Enter phone..." required>
+                                class="form-control" placeholder="Enter phone..." >
                         </div>
                         <div>
                             <label for="customer_name">Customer Name</label>
                             <input type="text" id="customer_name" name="customer_name" class="form-control"
-                                placeholder="Customer name..." required>
+                                placeholder="Customer name..." >
                         </div>
                         <div>
                             <label for="customer_address">Customer Address</label>
                             <textarea id="customer_address" name="customer_address" class="form-control" rows="1"
                                 placeholder="Delivery destination address..." style="resize: vertical;"
-                                required></textarea>
+                                ></textarea>
                         </div>
                     </div>
 

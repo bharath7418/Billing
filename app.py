@@ -132,7 +132,6 @@ def safe_float(value):
     return float(value)
 
 @app.route('/new_billing', methods=['GET', 'POST'])
-@login_required
 def new_billing():
     bill = Billing.query.all()
     products = Product.query.all()
@@ -336,20 +335,18 @@ def delete_product(product_id):
 
 @app.route('/verify_id', methods=['POST'])
 def verify_id():
-    Product_id = int(request.form.get('product_id'))
+    Product_id = request.form.get('product_id')
     
     # 1. Check if the ID was actually provided
-    if not Product_id:
-        flash("Please enter a Product ID to verify.", "warning")
-        return redirect(url_for('new_billing'))
+    # if not Product_id:
+    #     flash("Please enter a Product ID to verify.", "warning")
+    #     return redirect(url_for('new_billing'))
         
     # 2. Query the database for the letter
     
     product = Product.query.filter(
-    or_(Product.id == Product_id, Product.product_id == Product_id)
-).first()
-    
-    
+    Product.product_id == Product_id,
+    Product.status != "sold").first()
     
     # 3. Check if the letter exists and if it is 'Approved'
     if not product or product.status != 'active':
@@ -487,6 +484,8 @@ def upload_products():
                     # Safely handle the Date Conversions
                     product_entry_date_val = parse_date(row.get('product_entry_date'))
                     product_exit_date_val = parse_date(row.get('product_exit_date'))
+                    size = row.get('size')
+                    category = row.get('category')
                     # Validate required constraints
                     if not product_name_val or not product_id_val:
                         continue # Skip bad/empty rows
@@ -505,7 +504,9 @@ def upload_products():
                         discount=discount_val,
                         product_location=product_location_val,
                         product_entry_date=product_entry_date_val,
-                        product_exit_date=product_exit_date_val
+                        product_exit_date=product_exit_date_val,
+                        size = size,
+                        category = category
                     )
                     products_to_add.append(product)
                 

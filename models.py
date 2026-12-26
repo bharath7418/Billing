@@ -1,4 +1,3 @@
-
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, login_manager, UserMixin, login_user, login_required, current_user,  logout_user
 from datetime import datetime
@@ -24,7 +23,7 @@ class Product(db.Model) :
     id = db.Column(db.Integer,primary_key=True)
     billing_id = db.Column(db.Integer, db.ForeignKey('billing.id'), nullable=True)
     product_name = db.Column(db.String(100))
-    product_id = db.Column(db.Integer, nullable=True)
+    product_id = db.Column(db.String(30), nullable=True)
     product_selling_amount = db.Column(db.Integer)
     product_raw_amount = db.Column(db.Integer,nullable=True) 
     backup_product_selling_amount = db.Column(db.Integer, nullable=True,default=None)  # New field to store the original selling amount for discount restoration
@@ -33,6 +32,8 @@ class Product(db.Model) :
     product_location = db.Column(db.String(100),nullable=True,default=None)
     product_entry_date = db.Column(db.String(100),nullable=True)
     product_exit_date = db.Column(db.DateTime, default=None,nullable=True)
+    category = db.Column(db.String(100),nullable=True)
+    size = db.Column(db.String(10),nullable=True)
     customer_phone_number = db.Column(db.String(10), db.ForeignKey('customer.customer_phone_number'), default=None, nullable=True)
     status = db.Column(db.String(20), default='active')  # active, sold, expired, etc.
     def __init__(self, **kwargs):
@@ -47,7 +48,7 @@ class SelledProduct(db.Model) :
     id = db.Column(db.Integer,primary_key=True)
     billing_id = db.Column(db.Integer, db.ForeignKey('billing.id'), nullable=True)
     selled_product_name = db.Column(db.String(100))
-    selled_product_id = db.Column(db.Integer, nullable=False)
+    selled_product_id = db.Column(db.String(20), nullable=False)
     selled_product_amount = db.Column(db.Integer)
     scanned_at = db.Column(db.DateTime, default=datetime.utcnow)
     
@@ -55,8 +56,8 @@ class SelledProduct(db.Model) :
 class Customer(db.Model) :
     id = db.Column(db.Integer,primary_key=True)
     customer_name = db.Column(db.String(100))
-    customer_phone_number = db.Column(db.String(10),unique=True)
-    customer_address = db.Column(db.String(200))
+    customer_phone_number = db.Column(db.String(10),unique=True,nullable=True)
+    customer_address = db.Column(db.String(200),nullable=True)
     __tablename__ = 'customer'
     
 from sqlalchemy import Numeric

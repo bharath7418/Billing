@@ -198,14 +198,14 @@
                     <div class="flex justify-between items-start">
                         <div class="overflow-hidden">
                             {% for s in shop %}
-                                <h1 class="font-black text-xs uppercase tracking-tighter leading-none truncate">{{ s.shop_name }}</h1>
-                                <h2 class="font-bold text-[9px] leading-tight" style="font-family: serif;">Tailors & Readymades</h2>
+                                <h1 class="font-black text-xs uppercase tracking-tighter leading-none truncate">RAMAJAYAM</h1>
+                                <h2 class="font-bold text-[9px] leading-tight" style="font-family: serif;">Readymades & Tailors</h2>
                                 <p class="text-[7.5px] font-semibold leading-tight text-gray-800 truncate">
-                                    {{ s.shop_location }}
+                                    Bypass Road, Pernamallur
                                 </p>
                             {% else %}
                                 <h1 class="font-black text-xs uppercase tracking-tighter leading-none truncate">RAMAJAYAM</h1>
-                                <h2 class="font-bold text-[9px] leading-tight" style="font-family: serif;">Tailors & Readymades</h2>
+                                <h2 class="font-bold text-[9px] leading-tight" style="font-family: serif;">Readymades & Tailors</h2>
                                 <p class="text-[7.5px] font-semibold leading-tight text-gray-800 truncate">
                                     Bypass Road, Pernamallur.
                                 </p>
@@ -231,19 +231,18 @@
 
                         <!-- PRODUCT DETAILS -->
                         <div class="my-0.5">
-                            <p class="text-[8px] font-bold text-gray-800 leading-none">Item:</p>
-                            <p class="font-black text-[9.5px] uppercase truncate leading-tight mt-0.5">
+                            <p class="font-black text-[8.5px] uppercase truncate leading-tight mt-0.5">
                                 {{ item.product.product_name if item.product.product_name else 'Product Value' }}
                             </p>
                             <p class="text-[8px] font-bold leading-none mt-0.5 truncate">
-                                ID: <span class="mono text-[9px] font-bold tracking-tight">{{ item.product.product_id|default('100', true) }}</span>
+                                ID: <span class="mono text-[8px] font-bold tracking-tight">{{ item.product.product_id|default('100', true) }}</span>
                             </p>
                         </div>
 
                         <!-- PRICE -->
                         <div>
                             <p class="text-[9px] font-black uppercase tracking-tight leading-none">
-                                PRICE: <span class="mono text-xs font-bold">Rs.{{ item.product.product_selling_amount|default('580', true) }}</span>
+                                <span style="font-size: 12px;">Rs.</span><span style="font-size: 18px;" class="mono text-xs font-bold">{{ item.product.product_selling_amount|default('580', true) }}</span>
                             </p>
                         </div>
                     </div>
