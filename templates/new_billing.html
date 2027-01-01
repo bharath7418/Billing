@@ -683,7 +683,7 @@
         }
 
         function onScanSuccess(decodedText, decodedResult) {
-            const parsedId = decodedText.replace(/\D/g, '');
+            const parsedId = decodedText.trim();
 
             if (parsedId) {
                 playBeep();
